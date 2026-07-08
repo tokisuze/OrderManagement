@@ -5,6 +5,13 @@
 Проект представляет собой REST API приложение для учета клиентов и заказов.  
 Приложение разработано на ASP.NET Core Web API с использованием Entity Framework Core и PostgreSQL.
 
+## Репозиторий
+
+Проект размещен в публичном GitHub-репозитории:
+
+```text
+https://github.com/tokisuze/OrderManagement
+
 ## Используемые технологии
 
 - .NET 8

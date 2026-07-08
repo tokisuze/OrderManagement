@@ -167,9 +167,12 @@ public class ControllerTests
         okResult.Should().NotBeNull();
 
         var orders = okResult!.Value as List<Order>;
+
         orders.Should().NotBeNull();
-        orders!.Should().HaveCount(1);
-        orders[0].Status.Should().Be(OrderStatus.Completed);
+
+        var filteredOrder = orders!.Single();
+
+        filteredOrder.Status.Should().Be(OrderStatus.Completed);
     }
 
     [Fact]
