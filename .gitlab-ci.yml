@@ -1,0 +1,30 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOTNET_VERSION: "8.0"
+
+build:
+  stage: build
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet restore OrderManagement.sln
+    - dotnet build OrderManagement.sln --configuration Release --no-restore
+
+test:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet restore OrderManagement.sln
+    - dotnet test OrderManagement.sln --configuration Release --no-restore --verbosity normal
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Deploy stage completed"
+    - echo "Application can be deployed using Docker Compose"
+  only:
+    - main
