@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: order_management_postgres
+    environment:
+      POSTGRES_DB: order_management_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - order_management_postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ./src/OrderManagement.Api
+      dockerfile: Dockerfile
+    container_name: order_management_api
+    depends_on:
+      - postgres
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=order_management_db;Username=postgres;Password=postgres
+    ports:
+      - "8081:8080"
+
+volumes:
+  order_management_postgres_data:
